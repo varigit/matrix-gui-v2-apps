@@ -4,7 +4,7 @@ CERTFILE=/home/root/certificate.pem
 KEYFILE=/home/root/privatekey.pem
 
 OPENSSL=/usr/bin/openssl
-CERGEN=/usr/bin/Certificate_gen
+
 
 if [ `pidof openssl` ]
 then
@@ -15,11 +15,10 @@ fi
 echo -e "\nStarting SSL-enabled web server"
 
 
-if [ ! -r $KEYFILE ] || [ ! -r $CERTFILE ]
+if [ ! -r $CERTFILE ]
 then
 	echo "Certificate does not exist.  Generating new certificate before starting server..."
-	$CERGEN 
-
+	/usr/bin/openssl_gen_cert.sh >> /dev/NULL
 fi
 
 echo "Starting server..."
