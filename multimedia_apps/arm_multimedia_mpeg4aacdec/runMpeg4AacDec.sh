@@ -7,12 +7,13 @@ if [ ! -f $amixer_find ]; then
 else
 	machine_type="`cat /etc/hostname`"
 	if [ "$machine_type" = "am335x-evm" ]; then
-	        resolution="`fbset | awk '/geometry/ {print $2"x"$3}'`"
-	        if [ "$resolution" = "800x480" ]; then
-	                filename="/usr/share/ti/video/HistoryOfTIAV-WVGA.mp4"
-	        elif [ "$resolution" = "480x272" ]; then
-	                filename="/usr/share/ti/video/HistoryOfTIAV-WQVGA.mp4"
-	        fi
+		resolution="`fbset | awk '/geometry/ {print $2"x"$3}'`"
+		 if [ "$resolution" = "480x272" ]; then
+			filename="/usr/share/ti/video/HistoryOfTIAV-WQVGA.mp4"
+		else
+			# Use WVGA for all other resolutions
+			filename="/usr/share/ti/video/HistoryOfTIAV-WVGA.mp4"
+	fi
     elif [ "$machine_type" = "dra7xx-evm" ]
     then
 	    filename="/usr/share/ti/video/HistoryOfTIAV-WVGA.mp4"
