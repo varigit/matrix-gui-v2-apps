@@ -19,10 +19,10 @@ else
 	    filename="/usr/share/ti/video/HistoryOfTIAV-WVGA.mp4"
     elif [ "$machine_type" = "omap5-evm" ]
     then
-        filename="/usr/share/ti/video/HistoryOfTI-480p.m4v"
+        filename="/usr/share/ti/video/HistoryOfTIAV-480p.mp4"
     elif [ "$machine_type" = "am437x-evm" ]
     then
-        filename="/usr/share/ti/video/HistoryOfTI-480p.m4v"
+        filename="/usr/share/ti/video/HistoryOfTIAV-480p.mp4"
 	else
 		default_display="`cat /sys/devices/platform/omapdss/manager0/display`"
 		if [ "$default_display" = "dvi" ]; then
