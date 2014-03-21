@@ -14,10 +14,10 @@ do
 		then
 			for PART in `basename  /sys/block/$DEV/$DEV[0-9]*`
 			do
-				if [ -d /media/$PART ]
+				if [ -d /run/media/$PART ]
 				then
 					echo "Executing bonnie++ on mounted partition, /dev/$PART"
-					bonnie++ -u 0 -r 0 -s 64M -d /media/$PART
+					bonnie++ -u 0 -r 0 -s 64M -d /run/media/$PART
 				fi	
 			done
 		else
