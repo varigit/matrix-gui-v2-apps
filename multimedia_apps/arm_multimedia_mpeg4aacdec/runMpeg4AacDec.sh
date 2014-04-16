@@ -48,7 +48,22 @@ else
     elif [ "$machine_type" = "omap5-evm" ]; then
 		amixer cset name='PCM Playback Volume' 127
     elif [ "$machine_type" = "am437x-evm" ]; then
-		amixer cset name='PCM Playback Volume' 127
+
+		# EPOS uses a different configuration so check if
+		# we are running on that board
+		model_name=`cat /proc/device-tree/model | grep -i epos`
+
+		if [ "$?" = '0' ]; then
+			amixer cset name='DAC Playback Volume' 127
+			amixer cset name='HP Analog Playback Volume' 66
+			amixer cset name='HP Driver Playback Switch' on
+			amixer cset name='HP Left Switch' on
+			amixer cset name='HP Right Switch' on
+			amixer cset name='Output Left From Left DAC' on
+			amixer cset name='Output Right From Right DAC' on
+		else
+			amixer cset name='PCM Playback Volume' 127
+		fi
 	fi
 	gst-launch-0.10 filesrc location=$filename ! qtdemux name=demux demux.audio_00 ! faad ! alsasink sync=false demux.video_00 ! queue ! ffdec_mpeg4 ! ffmpegcolorspace ! fbdevsink device=/dev/fb0
 fi
