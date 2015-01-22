@@ -8,6 +8,16 @@
 <script language="javascript" type="text/javascript">
 
 <?php 
+
+	$output = shell_exec('cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_available_frequencies');
+	$output = trim($output);
+	$output = explode (" ",$output);
+
+	$current_governor = shell_exec('cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor');
+	$current_governor = trim($current_governor);
+
+	$current_freq = shell_exec('cat /sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_cur_freq');
+
 		$supportedResolutions = null;
 
 		if(file_exists("../../supported_resolutions.txt")==true)
@@ -53,30 +63,35 @@
 </head>
 <body class="unselectable" style = "-webkit-user-select: none;-moz-user-select: none;color:white;">
 <div class = 'complete_container'>
+
+
 <?php
+if ($current_governor != "userspace")
+{
+	echo "<p>Sorry the frequency can not be changed. <br><br> CPU Governor is currently set to <b>$current_governor</b>. <br>Only when the <b>userspace governor</b> is used can the frequency be manually changed. <br><br> Please use the Set OnDemand Governor Matrix application and then try again.</p>";
 
-$output = shell_exec('cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_available_frequencies');
-$output = trim($output);
-$output = explode (" ",$output);
+}
+else
+{
 
-$current_freq = shell_exec('cat /sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_cur_freq');
 ?>
+
 <span id = "updated" style = "text-decoration:blink; visibility:hidden;" >Updated </span>Current Frequency: <span id = "current_freq"><?php echo $current_freq/1000 ?> Mhz</span>
 <br>
 <br>
 
 <?php
+	for($i=0;$i<count($output);$i++)
+	{
+	
+		echo "<div style = 'float:left; padding:5px;'>";
+		echo "<a href = '#' value = 'setclockspeed.sh $output[$i]' class = 'myLink' ><img class = 'app_icon' src= '/apps/images/power-icon.png' ></a>";
+		$output[$i] = $output[$i]/1000;
+		echo "<p>Set $output[$i] Mhz</p>";
+		echo "</div>";
+	
+	}
 
-for($i=0;$i<count($output);$i++)
-{
-	
-	echo "<div style = 'float:left; padding:5px;'>";
-	echo "<a href = '#' value = 'setclockspeed.sh $output[$i]' class = 'myLink' ><img class = 'app_icon' src= '/apps/images/power-icon.png' ></a>";
-	$output[$i] = $output[$i]/1000;
-	echo "<p>Set $output[$i] Mhz</p>";
-	echo "</div>";
-	
-}
 
 ?>
 
@@ -128,9 +143,12 @@ function setInvisible()
 
 
 
-
 </script>
 
+<?php
+
+}
+?>
 
 </body>
 </html>
