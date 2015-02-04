@@ -9,6 +9,9 @@ read/write, such as rd, rdwr, cp, frd, fcp, bzero, bcopy  </p>
 <p>The first data is the size of the block moved in MB. The second is the data rate 
 in MB/s.
 </p>
+<p>Warning:<br>
+If your running on a Beaglebone White/Black please plug in the 5V Power Supply.<br>
+Otherwise, the board may shutdown or reboot due to using to much current from USB.</p>
 <h2> Additional Information </h2>
 <p> This test is setup to move 1MB of data between ARM and DDR in various ways: 
 </p>
@@ -28,3 +31,4 @@ in MB/s.
 </p>
 <p> bcopy - measures how fast the system can bcopy data.
 </p>
+

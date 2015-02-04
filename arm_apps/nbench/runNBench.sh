@@ -9,5 +9,5 @@ then
 fi
 
 echo "Starting nbench.  This will take several minutes to execute and"
-echo "Then the results will be displayed"
+echo "then the results will be displayed"
 /usr/bin/nbench
