@@ -68,7 +68,7 @@
 <?php
 if ($current_governor != "userspace")
 {
-	echo "<p>Sorry the frequency can not be changed. <br><br> CPU Governor is currently set to <b>$current_governor</b>. <br>Only when the <b>userspace governor</b> is used can the frequency be manually changed. <br><br> Please use the Set OnDemand Governor Matrix application and then try again.</p>";
+	echo "<p>Sorry the frequency can not be changed. <br><br> CPU Governor is currently set to <b>$current_governor</b>. <br>Only when the <b>userspace governor</b> is used can the frequency be manually changed. <br><br> Please use the Set Userspace Governor Matrix application and then try again.</p>";
 
 }
 else
