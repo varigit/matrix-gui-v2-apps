@@ -1,0 +1,11 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Name=Flash Utility
+GenericName=Demo Application
+Icon=/usr/share/matrix-gui-2.0/apps/images/keystone-icon.png
+Type=Application
+Exec=/html-apps/flash/flash-utility.php
+Categories=utilities
+ProgramType=web
+X-MATRIX-Description=/usr/share/matrix-gui-2.0/apps/utility_flash/desc_utility_flash.html
+X-MATRIX-DisplayPriority=4

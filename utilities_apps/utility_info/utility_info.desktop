@@ -1,0 +1,11 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Name=System Infomation
+GenericName=Demo Application
+Icon=/usr/share/matrix-gui-2.0/apps/images/keystone-icon.png
+Exec=/html-apps/info/info-utility.php
+Type=Application
+Categories=utilities
+ProgramType=web
+X-MATRIX-Description=/usr/share/matrix-gui-2.0/apps/utility_info/desc_utility_info.html
+X-MATRIX-DisplayPriority=1

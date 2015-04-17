@@ -1,0 +1,11 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Name=System Statistics
+GenericName=Demo Application
+Icon=/usr/share/matrix-gui-2.0/apps/images/keystone-icon.png
+Type=Application
+Exec=/html-apps/stats/stats-utility.php
+Categories=utilities
+ProgramType=web
+X-MATRIX-Description=/usr/share/matrix-gui-2.0/apps/utility_stats/desc_utility_stats.html
+X-MATRIX-DisplayPriority=2

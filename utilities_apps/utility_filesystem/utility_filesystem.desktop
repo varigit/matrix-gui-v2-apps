@@ -1,0 +1,11 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Name=Filesystem Utility
+GenericName=Demo Application
+Icon=/usr/share/matrix-gui-2.0/apps/images/keystone-icon.png
+Type=Application
+Exec=/html-apps/filesystem/filesystem-utility.php
+Categories=utilities
+ProgramType=web
+X-MATRIX-Description=/usr/share/matrix-gui-2.0/apps/utility_filesystem/desc_utility_filesystem.html
+X-MATRIX-DisplayPriority=5

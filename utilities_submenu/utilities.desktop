@@ -1,0 +1,7 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Name=Utilities
+GenericName=Utilities
+Icon=/usr/share/matrix-gui-2.0/apps/images/keystone-icon.png
+Type=Directory
+X-MATRIX-CategoryTarget=utilities
