@@ -1,0 +1,11 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Name=Multi-core IPC Demo
+GenericName=Demonstration
+Icon=/usr/share/matrix-gui-2.0/apps/images/mc-demo-icon.png
+Type=Application
+Exec=mc_demo_ipc.sh
+Categories=demonstrations
+ProgramType=console
+X-MATRIX-Description=/usr/share/matrix-gui-2.0/apps/mc_demo_ipc/desc_mc_demo_ipc.html
+X-MATRIX-DisplayPriority=1

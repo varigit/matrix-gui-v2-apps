@@ -1,0 +1,11 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Name=Multi-core Image Processing Demo
+GenericName=Image Processing Demo
+Icon=/usr/share/matrix-gui-2.0/apps/images/mc-demo-icon.png
+Type=Application
+Exec=mc_demo_imageproc.sh
+Categories=demonstrations
+ProgramType=console
+X-MATRIX-Description=/usr/share/matrix-gui-2.0/apps/mc_demo_imageproc/desc_mc_demo_imageproc.html
+X-MATRIX-DisplayPriority=1
