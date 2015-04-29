@@ -21,7 +21,7 @@
 	$eepromdev = shell_exec('find /sys -name eeprom');
 	$eepromSz = 65536;
 	$readSz = $eepromSz;
-	$image_name = "eeprom.bin";
+	$image_name = "/tmp/eeprom.bin";
 
 	if ($bus_addr == 0x51) {
 		$devOffset = $eepromSz;
@@ -31,7 +31,7 @@
 
 	echo "<p>Reading $readSz bytes from EEPROM Bus Address $bus_addr ...</p>";
 	shell_exec("dd bs=1 count=$readSz skip=$devOffset of=$image_name if=$eepromdev");
-	shell_exec('sync');
+	shell_exec("ln -s $image_name eeprom.bin");
 ?>
 
 <div id='content'>
