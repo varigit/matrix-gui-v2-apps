@@ -44,12 +44,12 @@ else
     echo ""
 
     echo "Starting capture pipeline..."
-    gst-launch-0.10 alsasrc device="default" num-buffers=1000 ! wavenc ! filesink location=$filename
+    gst-launch-1.0 alsasrc device="default" num-buffers=1000 ! wavenc ! filesink location=$filename
 
     echo ""
 
     echo "Starting playback pipeline..."
-    gst-launch-0.10 filesrc location=$filename ! wavparse ! alsasink device="default"
+    gst-launch-1.0 filesrc location=$filename ! wavparse ! alsasink device="default"
 
     echo ""
     echo "Done."

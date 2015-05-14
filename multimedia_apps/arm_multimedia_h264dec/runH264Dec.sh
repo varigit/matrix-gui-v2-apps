@@ -42,4 +42,4 @@ echo ""
 echo "Launch GStreamer pipeline"
 echo ""
 echo "Length of video clip: 18 seconds"
-gst-launch-0.10 -v filesrc location=$filename ! h264parse ! ffdec_h264 ! ffmpegcolorspace ! fbdevsink device=/dev/fb0
+gst-launch-1.0 -v filesrc location=$filename ! h264parse ! avdec_h264 ! videoconvert ! fbdevsink device=/dev/fb0

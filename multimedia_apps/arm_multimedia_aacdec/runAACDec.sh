@@ -44,5 +44,5 @@ else
 	echo ""
 	echo "Launch GStreamer pipeline"
 	echo ""
-	gst-launch-0.10 filesrc location=$filename ! faad ! alsasink
+	gst-launch-1.0 filesrc location=$filename ! faad ! alsasink
 fi
