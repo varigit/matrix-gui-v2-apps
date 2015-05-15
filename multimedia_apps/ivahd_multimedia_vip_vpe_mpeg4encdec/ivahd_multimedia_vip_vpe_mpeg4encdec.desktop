@@ -1,0 +1,10 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Name=VIP VPE IVAHD MPEG4 Encode and Decode
+GenericName=Demo App
+Icon=/usr/share/matrix-gui-2.0/apps/images/multimedia-icon.png
+Type=Application
+Exec=runIvahdVipVpeMpeg4EncDec.sh
+Categories=multimedia
+ProgramType=gui
+X-MATRIX-Description=/usr/share/matrix-gui-2.0/apps/ivahd_multimedia_vip_vpe_mpeg4encdec/desc_ivahd_multimedia_vip_vpe_mpeg4encdec.html
