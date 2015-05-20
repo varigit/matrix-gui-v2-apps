@@ -1,0 +1,10 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Name=DSPLIB FFT
+GenericName=Demo App
+Icon=/usr/share/matrix-gui-2.0/apps/images/opencl-icon.png
+Type=Application
+Exec=runOclDsplibFFT.sh
+Categories=opencl
+ProgramType=console
+X-MATRIX-Description=/usr/share/matrix-gui-2.0/apps/opencl_dsplib_fft/desc_opencl_dsplib_fft.html

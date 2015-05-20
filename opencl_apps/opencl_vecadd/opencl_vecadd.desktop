@@ -1,0 +1,10 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Name=Vector Addition
+GenericName=Demo App
+Icon=/usr/share/matrix-gui-2.0/apps/images/opencl-icon.png
+Type=Application
+Exec=runOclVecadd.sh
+Categories=opencl
+ProgramType=console
+X-MATRIX-Description=/usr/share/matrix-gui-2.0/apps/opencl_vecadd/desc_opencl_vecadd.html
