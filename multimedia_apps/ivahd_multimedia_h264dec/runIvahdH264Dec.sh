@@ -15,4 +15,4 @@ fi
 echo ""
 echo "Run H.264 Decoding on IVAHD"
 echo ""
-gst-launch-1.0 playbin uri=file://$filename video-sink=kmssink audio-sink=alsasink
+gst-launch-1.0 playbin uri=file://$filename video-sink="kmssink scale=true" audio-sink=alsasink
