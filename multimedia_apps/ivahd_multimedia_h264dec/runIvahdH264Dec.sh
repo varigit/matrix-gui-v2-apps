@@ -5,6 +5,9 @@ machine_type="`cat /etc/hostname`"
 if [ "$machine_type" = "am57xx-evm" ]
 then
     filename="/usr/share/ti/video/ToS-4k-1920_short.mov"
+
+    amixer cset name='Line Playback Switch' On
+    amixer cset name='PCM Playback Volume' 127
 fi
 
 if [ ! -f $filename ]; then
