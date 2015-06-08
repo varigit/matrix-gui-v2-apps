@@ -21,6 +21,8 @@ else
 		amixer cset name='PCM Playback Volume' 127
 	elif [ "$machine_type" = "omap5-evm" ]; then
 		amixer cset name='PCM Playback Volume' 127
+        elif [ "$machine_type" = "am57xx-evm" ]; then
+                amixer cset name='PCM Playback Volume' 127
 	elif [ "$machine_type" = "am437x-evm" ]; then
 
 		# EPOS uses a different configuration
