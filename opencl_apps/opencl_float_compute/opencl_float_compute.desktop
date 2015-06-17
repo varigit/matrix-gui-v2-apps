@@ -1,0 +1,10 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Name=Floating Point Computation
+GenericName=Demo App
+Icon=/usr/share/matrix-gui-2.0/apps/images/opencl-icon.png
+Type=Application
+Exec=runOclFloatCompute.sh
+Categories=opencl
+ProgramType=console
+X-MATRIX-Description=/usr/share/matrix-gui-2.0/apps/opencl_float_compute/desc_opencl_float_compute.html
