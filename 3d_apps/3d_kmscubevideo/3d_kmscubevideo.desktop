@@ -4,6 +4,6 @@ Name=KMS Cube with Video
 GenericName=Demo App
 Icon=/usr/share/matrix-gui-2.0/apps/images/3d-icon.png
 Type=Application
-Exec=viddec3test /usr/share/ti/video/ToS-4k-1920_short.mov --kmscube --connector 16 --fps 24
+Exec=viddec3test /usr/share/ti/video/TearOfSteel-Short-1920x800.mov --kmscube --connector 16 --fps 24
 Categories=3d
 ProgramType=gui

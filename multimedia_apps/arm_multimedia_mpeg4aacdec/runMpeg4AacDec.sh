@@ -9,33 +9,33 @@ else
 	if [ "$machine_type" = "am335x-evm" ]; then
 		resolution="`fbset | awk '/geometry/ {print $2"x"$3}'`"
 		 if [ "$resolution" = "480x272" ]; then
-			filename="/usr/share/ti/video/HistoryOfTIAV-WQVGA.mp4"
+			filename="/usr/share/ti/video/TearOfSteel-AV-Short-400x240.mp4"
 		else
 			# Use WVGA for all other resolutions
-			filename="/usr/share/ti/video/HistoryOfTIAV-WVGA.mp4"
+			filename="/usr/share/ti/video/TearOfSteel-AV-Short-720x420.mp4"
 	fi
     elif [ "$machine_type" = "dra7xx-evm" ]
     then
-	    filename="/usr/share/ti/video/HistoryOfTIAV-WVGA.mp4"
+	    filename="/usr/share/ti/video/TearOfSteel-AV-Short-720x420.mp4"
     elif [ "$machine_type" = "omap5-evm" ]
     then
-        filename="/usr/share/ti/video/HistoryOfTIAV-480p.mp4"
+        filename="/usr/share/ti/video/TearOfSteel-AV-Short-720x406.mp4"
     elif [ "$machine_type" = "am437x-evm" ]
     then
-        filename="/usr/share/ti/video/HistoryOfTIAV-480p.mp4"
+        filename="/usr/share/ti/video/TearOfSteel-AV-Short-720x406.mp4"
 	else
 		default_display="`cat /sys/devices/platform/omapdss/manager0/display`"
 		if [ "$default_display" = "dvi" ]; then
 			if [ "$machine_type" = "beagleboard" ]; then
-				filename="/usr/share/ti/video/HistoryOfTIAV-VGA.mp4"
+				filename="/usr/share/ti/video/TearOfSteel-AV-Short-640x360.mp4"
 			else
-				filename="/usr/share/ti/video/HistoryOfTIAV-480p.mp4"
+				filename="/usr/share/ti/video/TearOfSteel-AV-Short-720x406.mp4"
 			fi
 		else
 			if [ "$machine_type" = "am37x-evm" ]; then
 				filename="/usr/share/ti/video/HistoryOfTIAV-VGA-r.mp4"
 			elif [ "$machine_type" = "am3517-evm" ]; then
-				filename="/usr/share/ti/video/HistoryOfTIAV-WQVGA.mp4"
+				filename="/usr/share/ti/video/TearOfSteel-AV-Short-400x240.mp4"
 			fi
 		fi
 	fi
