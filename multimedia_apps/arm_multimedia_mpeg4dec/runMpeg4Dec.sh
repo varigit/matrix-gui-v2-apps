@@ -38,4 +38,4 @@ if [ ! -f $filename ]; then
         echo "Video clip not found"
         exit 1
 fi
-gst-launch-1.0 filesrc location=$filename ! mpeg4videoparse ! avdec_mpeg4 ! videoconvert ! fbdevsink
+gst-launch-1.0 playbin uri=file://$filename video-sink=fbdevsink audio-sink=fakesink
