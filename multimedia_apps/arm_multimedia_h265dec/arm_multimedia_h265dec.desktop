@@ -1,0 +1,11 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Name=H.265 (HEVC) Decode
+GenericName=Demo App
+Icon=/usr/share/matrix-gui-2.0/apps/images/multimedia-icon.png
+Type=Application
+Exec=runH265Dec.sh
+Categories=multimedia
+ProgramType=console
+X-MATRIX-Description=/usr/share/matrix-gui-2.0/apps/arm_multimedia_h265dec/desc_arm_multimedia_h265dec.html
+
