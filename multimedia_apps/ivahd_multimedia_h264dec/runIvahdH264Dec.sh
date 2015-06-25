@@ -10,6 +10,18 @@ then
     amixer cset name='PCM Playback Volume' 127
 fi
 
+AUDIO_SINK="alsasink"
+
+if modetest | grep "HDMI"
+then
+  # HDMI enabled
+  if ! modetest | grep "HDMI" | grep "disconnected" > /dev/null
+  then
+  # HDMI connected, use audio over HDMI
+    AUDIO_SINK="$AUDIO_SINK device=hw:1,0"
+  fi
+fi
+
 if [ ! -f $filename ]; then
         echo "Video clip not found"
         exit 1
@@ -18,4 +30,4 @@ fi
 echo ""
 echo "Run H.264 Decoding on IVAHD"
 echo ""
-gst-launch-1.0 playbin uri=file://$filename video-sink="kmssink scale=true" audio-sink=alsasink
+gst-launch-1.0 playbin uri=file://$filename video-sink="kmssink scale=true" audio-sink="$AUDIO_SINK"
