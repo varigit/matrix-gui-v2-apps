@@ -9,9 +9,7 @@ if [ ! -f $filename ]; then
         exit 1
 fi
 echo ""
-echo "Running HEVC ARM Decoder"
+echo "Launch GStreamer pipeline"
 echo ""
 
-cd /usr/share/ti/examples/h265vdec/
-h265vdec_pp Testparams.cfg
-cd -
+gst-launch-1.0 filesrc location=$filename ! 'video/x-raw, format=(string)NV12, framerate=(fraction)30/1, width=(int)1280, height=(int)720'  ! h265dec threads=2 !  vpe ! kmssink
