@@ -12,4 +12,4 @@ echo ""
 echo "Launch GStreamer pipeline"
 echo ""
 
-gst-launch-1.0 filesrc location=$filename ! 'video/x-raw, format=(string)NV12, framerate=(fraction)30/1, width=(int)1280, height=(int)720'  ! h265dec threads=2 !  vpe ! kmssink
+gst-launch-1.0 filesrc location=$filename ! 'video/x-raw, format=(string)NV12, framerate=(fraction)24/1, width=(int)1280, height=(int)720'  ! h265dec threads=1 !  vpe ! kmssink
