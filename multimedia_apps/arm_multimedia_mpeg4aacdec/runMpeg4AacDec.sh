@@ -22,7 +22,12 @@ else
         filename="/usr/share/ti/video/TearOfSteel-AV-Short-720x406.mp4"
     elif [ "$machine_type" = "am437x-evm" ]
     then
-        filename="/usr/share/ti/video/TearOfSteel-AV-Short-720x406.mp4"
+            resolution="`fbset | awk '/geometry/ {print $2"x"$3}'`"
+            if [ "$resolution" = "480x272" ]; then
+                filename="/usr/share/ti/video/TearOfSteel-AV-Short-400x240.mp4"
+            else
+                filename="/usr/share/ti/video/TearOfSteel-AV-Short-720x406.mp4"
+            fi
 	else
 		default_display="`cat /sys/devices/platform/omapdss/manager0/display`"
 		if [ "$default_display" = "dvi" ]; then
