@@ -68,7 +68,7 @@ fi
 
 if [ -e /debug/pm_debug/enable_off_mode ]
 then
-    echo 1 > /debug/pm_debug/enable_off_mode
+    echo 0 > /debug/pm_debug/enable_off_mode
 fi
 
 echo mem > /sys/power/state
