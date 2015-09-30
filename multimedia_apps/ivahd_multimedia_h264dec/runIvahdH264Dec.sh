@@ -30,4 +30,4 @@ fi
 echo ""
 echo "Run H.264 Decoding on IVAHD"
 echo ""
-gst-launch-1.0 playbin uri=file://$filename video-sink="kmssink scale=true" audio-sink="$AUDIO_SINK"
+gst-launch-1.0 filesrc location=$filename ! qtdemux name=demux demux.audio_0 ! queue ! decodebin ! $AUDIO_SINK demux.video_0 ! queue ! h264parse ! ducatih264dec ! kmssink scale=true
