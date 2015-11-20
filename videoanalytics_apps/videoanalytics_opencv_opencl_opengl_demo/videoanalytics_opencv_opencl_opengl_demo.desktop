@@ -1,0 +1,10 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Name=OpenCV+OpenCL+OpenGL Demo
+GenericName=Demo App
+Icon=/usr/share/matrix-gui-2.0/apps/images/multimedia-icon.png
+Type=Application
+Exec=qt-opencv-multithreaded
+Categories=videoanalytics
+ProgramType=gui
+X-MATRIX-Description=/usr/share/matrix-gui-2.0/apps/videoanalytics_opencv_opencl_opengl_demo/desc_videoanalytics_opencv_opencl_opengl_demo.html
