@@ -18,7 +18,7 @@
 	$data_tmp_file = $_FILES['datafile']['tmp_name'];
 	//shell_exec("cp $data_tmp_file ./data.bin");
 
-	$mtddevname = shell_exec("(cat /proc/mtd | awk 'NR < 4' | awk -v pat=\"$partition\" '$0 ~ pat {printf $1}' | sed 's/://')");
+	$mtddevname = shell_exec("(cat /proc/mtd | grep \\\"$partition\\\" | cut -d: -f1)");
 	$mtddev = "/dev/".$mtddevname;
 	$fsize = $_FILES['datafile']['size'];
 
@@ -27,7 +27,7 @@
 	} elseif ($mtddevname == "") {
 		echo "<p>Could not find Nand partition for $partition ...</p>";
 	} else {
-		$mtdsz = shell_exec("cat /proc/mtd | awk 'NR < 4' | awk -v pat=\"$partition\" '$0 ~ pat {printf $2}'");
+		$mtdsz = shell_exec("cat /proc/mtd | grep \\\"$partition\\\" | cut -d: -f2 | awk '{print $1}'");
 		$mtdsz = "0x".$mtdsz;
 		if ($fsize > $mtdsz) {
 			echo "<p>Input File too large (File Size=$fsize, MTD Size=$mtdsz)</p>";

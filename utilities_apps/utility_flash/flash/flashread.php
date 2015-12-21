@@ -14,14 +14,14 @@
 
 <?php
 	$partition = $_POST['mtd_partition'];
-	$mtddevname = shell_exec("(cat /proc/mtd | awk 'NR < 4' | awk -v pat=\"$partition\" '$0 ~ pat {printf $1}' | sed 's/://')");
+	$mtddevname = shell_exec("(cat /proc/mtd | grep \\\"$partition\\\" | cut -d: -f1)");
 	$mtddev = "/dev/".$mtddevname;
 	$image_name = "/tmp/partition.bin";
 
 	if ($mtddevname == "") {
 		echo "<p>Could not find Nand partition for $partition ...</p>";
 	} else {
-		$mtdsz = shell_exec("cat /proc/mtd | awk 'NR < 4' | awk -v pat=\"$partition\" '$0 ~ pat {printf $2}'");
+		$mtdsz = shell_exec("cat /proc/mtd | grep \\\"$partition\\\" | cut -d: -f2 | awk '{print $1}'");
 		$mtdsz = "0x".$mtdsz;
 		echo "<p>Reading $mtdsz bytes from $mtddev ...</p>";
 		shell_exec("nanddump -q -f $image_name -l $mtdsz $mtddev");
