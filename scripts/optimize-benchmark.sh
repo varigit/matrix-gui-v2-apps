@@ -32,8 +32,15 @@
 #  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 #  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #
+scaling_governor="/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor"
 
-governor=`cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor`
+if [ -e "$scaling_governor" ]
+then
+    governor=`cat "$scaling_governor"`
+else
+    governor="none"
+fi
+
 if [ "$governor" = "ondemand" ]; then
 	echo "Power Management governor is currently set to ondemand."
 	echo "Temporarily setting governor to performance which will"
