@@ -44,12 +44,12 @@ case "$compatible" in
   *k2l-evm*)
 	platform=k2l-evm
 	num_dsps=4
-	dsp_image=messageq_single.k2l.xe66
+	dsp_image=messageq_single.xe66
 	;;
   *k2e-evm*)
 	platform=k2e-evm
 	num_dsps=1
-	dsp_image=messageq_single.k2e.xe66
+	dsp_image=messageq_single.xe66
 	;;
   *)
 	platform=unknown
