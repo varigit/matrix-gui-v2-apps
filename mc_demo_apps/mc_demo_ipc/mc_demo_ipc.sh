@@ -35,21 +35,23 @@
 
 # Check platform type based on device tree compatible entry
 compatible=$(cat /proc/device-tree/compatible)
+dsp_image=messageq_single.xe66
 case "$compatible" in
   *k2hk-evm*)
 	platform=k2hk-evm
 	num_dsps=8
-	dsp_image=messageq_single.xe66
 	;;
   *k2l-evm*)
 	platform=k2l-evm
 	num_dsps=4
-	dsp_image=messageq_single.xe66
 	;;
   *k2e-evm*)
 	platform=k2e-evm
 	num_dsps=1
-	dsp_image=messageq_single.xe66
+	;;
+  *k2g-evm*)
+	platform=k2g-evm
+	num_dsps=1
 	;;
   *)
 	platform=unknown
