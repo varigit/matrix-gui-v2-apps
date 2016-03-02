@@ -21,7 +21,7 @@
 	if ($mtddevname == "") {
 		echo "<p>Could not find Nand partition for $partition ...</p>";
 	} else {
-		$mtdsz = shell_exec("cat /proc/mtd | grep \\\"$partition\\\" | cut -d: -f2 | awk '{print $1}'");
+		$mtdsz = shell_exec("cat /proc/mtd | grep \\\"$partition\\\" | cut -d: -f2 | awk '{printf $1}'");
 		$mtdsz = "0x".$mtdsz;
 		echo "<p>Reading $mtdsz bytes from $mtddev ...</p>";
 		shell_exec("nanddump -q -f $image_name -l $mtdsz $mtddev");
