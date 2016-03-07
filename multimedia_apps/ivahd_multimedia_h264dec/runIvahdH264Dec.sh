@@ -22,6 +22,12 @@ then
   fi
 fi
 
+if cat /proc/device-tree/model | grep "IDK"
+then
+    # Use alsasink for IDK which has one audio port (HDMI) only
+    AUDIO_SINK="alsasink"
+fi
+
 if [ ! -f $filename ]; then
         echo "Video clip not found"
         exit 1
