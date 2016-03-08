@@ -1,4 +1,15 @@
-<h1> DSP C66x image processing in GST pipeline demo </h1>
+<h1> DSP C66x Image Processing Demo </h1>
 
-<p> This example demonstrates GST pipeline with parallel ARM A15 decoding of H265 clip and C66x (OpenCL based) image processing task (Sobel 3x3 kernel). </p>
+<p> This example demonstrates a gstreamer pipeline for ARM A15 decoding of H265 clip and C66x (OpenCL based) image processing task (Sobel 3x3 kernel). </p>
 
+<h2> Gstreamer Pipeline </h2>
+<p>
+gst-launch <br>
+&nbsp; |_ filesrc <br>
+&nbsp;&nbsp; |_ h265dec <br>
+&nbsp;&nbsp;&nbsp; |_ videoconvert <br>
+&nbsp;&nbsp;&nbsp;&nbsp; |_ dsp66videokernel <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |_ videoconvert <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |_ vpe <br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |_ kmssink <br>
+</p>

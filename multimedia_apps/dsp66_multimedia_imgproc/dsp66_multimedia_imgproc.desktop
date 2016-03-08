@@ -1,10 +1,10 @@
 #!/usr/bin/env xdg-open
 [Desktop Entry]
-Name=DSP C66 image processing
+Name=DSP C66 Image Processing
 GenericName=Demo App
 Icon=/usr/share/matrix-gui-2.0/apps/images/multimedia-icon.png
 Type=Application
 Exec=runDsp66ImgProc.sh
 Categories=multimedia
 ProgramType=gui
-X-MATRIX-Description=/usr/share/matrix-gui-2.0/apps/arm_multimedia_h265dec/desc_dsp66_multimedia_imgproc.html
+X-MATRIX-Description=/usr/share/matrix-gui-2.0/apps/dsp66_multimedia_imgproc/desc_dsp66_multimedia_imgproc.html
