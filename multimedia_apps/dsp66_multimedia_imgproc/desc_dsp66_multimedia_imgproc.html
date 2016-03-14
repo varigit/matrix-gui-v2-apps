@@ -1,6 +1,6 @@
 <h1> DSP C66x Image Processing Demo </h1>
 
-<p> This example demonstrates a gstreamer pipeline for ARM A15 decoding of H265 clip and C66x (OpenCL based) image processing task (Sobel 3x3 kernel). </p>
+<p> This example demonstrates offload of image processing task to TI C66x DSPs. The gstreamer pipeline decodes an H265 clip on ARM A15, and offloads the image processing task (Sobel 3x3 kernel) to DSP via OpenCL. Finally the processed clip is resized and displayed. </p>
 
 <h2> Gstreamer Pipeline </h2>
 <p>
