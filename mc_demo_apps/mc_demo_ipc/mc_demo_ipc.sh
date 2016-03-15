@@ -38,19 +38,19 @@ compatible=$(cat /proc/device-tree/compatible)
 dsp_image=messageq_single.xe66
 case "$compatible" in
   *k2hk-evm*)
-	platform=k2hk-evm
+	platform=evmTCI6638K2K
 	num_dsps=8
 	;;
   *k2l-evm*)
-	platform=k2l-evm
+	platform=evmTCI6630K2L
 	num_dsps=4
 	;;
   *k2e-evm*)
-	platform=k2e-evm
+	platform=evmC66AK2E
 	num_dsps=1
 	;;
   *k2g-evm*)
-	platform=k2g-evm
+	platform=evmTCI66AK2G02
 	num_dsps=1
 	;;
   *)
@@ -72,8 +72,8 @@ echo "Done"
 echo "Loading and Running " $1 "..."
 for i in `seq 0 $max_dsp_num`
 do
-echo "/lib/firmware/$dsp_image"
-mpmcl load dsp$i "/lib/firmware/$dsp_image"
+echo "/lib/firmware/ipc/ti_platforms_${platform}_core0/$dsp_image"
+mpmcl load dsp$i "/lib/firmware/ipc/ti_platforms_${platform}_core0/$dsp_image"
 mpmcl run dsp$i
 done
 
