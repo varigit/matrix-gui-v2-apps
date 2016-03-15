@@ -1,0 +1,10 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Name=DSP C66 Image Processing (Output to File)
+GenericName=Demo App
+Icon=/usr/share/matrix-gui-2.0/apps/images/multimedia-icon.png
+Type=Application
+Exec=runDsp66ImgProcSave2File.sh
+Categories=multimedia
+ProgramType=console
+X-MATRIX-Description=/usr/share/matrix-gui-2.0/apps/dsp66_multimedia_imgproc_f2f/desc_dsp66_multimedia_imgproc_f2f.html
