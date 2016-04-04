@@ -12,20 +12,23 @@ fi
 
 AUDIO_SINK="alsasink"
 
-if modetest | grep "HDMI"
-then
-  # HDMI enabled
-  if ! modetest | grep "HDMI" | grep "disconnected" > /dev/null
-  then
-  # HDMI connected, use audio over HDMI
-    AUDIO_SINK="$AUDIO_SINK device=hw:1,0"
-  fi
-fi
-
 if cat /proc/device-tree/model | grep "IDK"
 then
-    # Use alsasink for IDK which has one audio port (HDMI) only
-    AUDIO_SINK="alsasink"
+  if modetest | grep "HDMI" | grep "disconnected" > /dev/null
+  then
+    # Use audio fakesink for IDK when HDMI is disconnected
+    AUDIO_SINK="fakesink"
+  fi
+else
+  if modetest | grep "HDMI"
+  then
+    # HDMI enabled
+    if ! modetest | grep "HDMI" | grep "disconnected" > /dev/null
+    then
+      # HDMI connected, use audio over HDMI
+      AUDIO_SINK="$AUDIO_SINK device=hw:1,0"
+    fi
+  fi
 fi
 
 if [ ! -f $filename ]; then

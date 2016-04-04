@@ -24,9 +24,15 @@ else
 		amixer cset name='PCM Playback Volume' 127
         elif [ "$machine_type" = "am57xx-evm" ]; then
                 amixer cset name='PCM Playback Volume' 127
-                # Define HDMI audio sink for AM5 GP EVM
-                if ! cat /proc/device-tree/model | grep "IDK"
+                # Exit for AM5 IDK when HDMI is disconnected
+                if cat /proc/device-tree/model | grep "IDK"
                 then
+                  if modetest | grep "HDMI" | grep "disconnected" > /dev/null
+                  then
+                    echo "Exit as there is no audio port"
+                    exit 1
+                  fi
+                else # Define HDMI audio sink for AM5 GP EVM
                   if modetest | grep "HDMI"
                   then
                     # HDMI enabled
