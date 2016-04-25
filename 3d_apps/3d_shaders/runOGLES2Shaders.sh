@@ -25,3 +25,5 @@ else
     echo "Could not find $OGLESDIR/$OGLESAPP"
     exit 1
 fi
+
+echo "Test Completed"
