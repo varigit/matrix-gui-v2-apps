@@ -26,9 +26,12 @@ else
     if ! modetest | grep "HDMI" | grep "disconnected" > /dev/null
     then
       # HDMI connected, use audio over HDMI
-      AUDIO_SINK="$AUDIO_SINK device=hw:1,0"
+      AUDIO_CARD=$(aplay -l | grep -i hdmi | grep -i -o 'card [0-9]*' | grep -o [0-9])
+    else
+      AUDIO_CARD=$(aplay -l | grep -i -v hdmi | grep -i -o 'card [0-9]*' | grep -o [0-9])
     fi
   fi
+  AUDIO_SINK="$AUDIO_SINK device=hw:$AUDIO_CARD,0"
 fi
 
 if [ ! -f $filename ]; then
