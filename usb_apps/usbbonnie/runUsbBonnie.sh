@@ -12,19 +12,27 @@ do
 		echo "USB device /dev/$DEV is a $VENDOR $MODEL"
 		if [ -d /sys/block/${DEV}/${DEV}1 ]
 		then
+			mounted_partition_found=false
 			for PART in `basename  /sys/block/$DEV/$DEV[0-9]*`
 			do
 				if [ -d /run/media/$PART ]
 				then
+					mounted_partition_found=true
 					echo "Executing bonnie++ on mounted partition, /dev/$PART"
 					bonnie++ -u 0 -r 0 -s 64M -d /run/media/$PART
+					break
 				fi	
 			done
+
+			if ! $mounted_partition_found
+			then
+				echo "Could not find a mounted partition on /dev/$DEV, cannot execute Bonnie++"
+			fi
 		else
 			echo "Data partition not found, cannot execute Bonnie++"
 		fi
 	else
-		echo "USB mass storage class device not found, cannot execute Bonnie++"
+		echo "$DEV is not a USB mass storage class device, cannot execute Bonnie++"
 	fi
 done
 
