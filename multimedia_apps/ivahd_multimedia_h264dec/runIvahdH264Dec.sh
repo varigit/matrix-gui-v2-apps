@@ -6,8 +6,8 @@ if [ "$machine_type" = "am57xx-evm" ]
 then
     filename="/usr/share/ti/video/TearOfSteel-Short-1920x800.mov"
 
-    amixer cset name='Line Playback Switch' On
-    amixer cset name='PCM Playback Volume' 127
+    amixer cset -c 1 name='Line Playback Switch' On
+    amixer cset -c 1 name='PCM Playback Volume' 127
 fi
 
 AUDIO_SINK="alsasink"
