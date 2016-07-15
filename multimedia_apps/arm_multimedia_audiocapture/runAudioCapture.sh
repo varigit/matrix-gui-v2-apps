@@ -15,13 +15,12 @@ else
     echo ""
 
     resolution="`fbset | awk '/geometry/ {print $2"x"$3}'`"
-    if [ "$resolution" = "480x272" ]; then
-           echo "No sound input device is available on this EVM."
-           exit
-    fi
-
     AUDIO_CARD=0
     if [ "$machine_type" = "am37x-evm" ]; then
+        if [ "$resolution" = "480x272" ]; then
+           echo "No sound input device is available on this EVM."
+           exit
+        fi
         amixer cset name='HeadsetL Mixer AudioL1' on > /dev/null
         amixer cset name='HeadsetR Mixer AudioR1' on > /dev/null
         amixer -c 0 set Headset 1+ unmute > /dev/null
@@ -77,12 +76,21 @@ else
             amixer sset 'Mic PGA' 50
         else
             amixer cset name='PCM Playback Volume' 127
-            #line in
-            amixer -c AM437xGPEVM sset 'Left PGA Mixer Line1L' on
-            amixer -c AM437xGPEVM sset 'Right PGA Mixer Line1R' on
-            amixer -c AM437xGPEVM sset 'Left PGA Mixer Mic3L' off
-            amixer -c AM437xGPEVM sset 'Right PGA Mixer Mic3R' off
-            amixer -c AM437xGPEVM sset 'PGA' 40
+            if [ "$resolution" = "480x272" ]; then
+                #line in
+                amixer -c AM437xSKEVM sset 'Left PGA Mixer Line1L' on
+                amixer -c AM437xSKEVM sset 'Right PGA Mixer Line1R' on
+                amixer -c AM437xSKEVM sset 'Left PGA Mixer Mic3L' off
+                amixer -c AM437xSKEVM sset 'Right PGA Mixer Mic3R' off
+                amixer -c AM437xSKEVM sset 'PGA' 40
+            else
+                #line in
+                amixer -c AM437xGPEVM sset 'Left PGA Mixer Line1L' on
+                amixer -c AM437xGPEVM sset 'Right PGA Mixer Line1R' on
+                amixer -c AM437xGPEVM sset 'Left PGA Mixer Mic3L' off
+                amixer -c AM437xGPEVM sset 'Right PGA Mixer Mic3R' off
+                amixer -c AM437xGPEVM sset 'PGA' 40
+            fi
         fi
     fi
 
