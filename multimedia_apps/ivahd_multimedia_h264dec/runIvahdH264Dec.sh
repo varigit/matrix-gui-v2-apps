@@ -2,13 +2,7 @@
 
 machine_type="`cat /etc/hostname`"
 
-if [ "$machine_type" = "am57xx-evm" ]
-then
-    filename="/usr/share/ti/video/TearOfSteel-Short-1920x800.mov"
-
-    amixer cset -c 1 name='Line Playback Switch' On
-    amixer cset -c 1 name='PCM Playback Volume' 127
-fi
+filename="/usr/share/ti/video/TearOfSteel-Short-1920x800.mov"
 
 AUDIO_SINK="alsasink"
 
@@ -29,6 +23,8 @@ else
       AUDIO_CARD=$(aplay -l | grep -i hdmi | grep -i -o 'card [0-9]*' | grep -o [0-9])
     else
       AUDIO_CARD=$(aplay -l | grep -i -v hdmi | grep -i -o 'card [0-9]*' | grep -o [0-9])
+      amixer cset -c $AUDIO_CARD name='Line Playback Switch' On
+      amixer cset -c $AUDIO_CARD name='PCM Playback Volume' 127
     fi
   fi
   AUDIO_SINK="$AUDIO_SINK device=hw:$AUDIO_CARD,0"
@@ -42,4 +38,4 @@ fi
 echo ""
 echo "Run H.264 Decoding on IVAHD"
 echo ""
-gst-launch-1.0 filesrc location=$filename ! qtdemux name=demux demux.audio_0 ! queue ! decodebin ! $AUDIO_SINK demux.video_0 ! queue ! h264parse ! ducatih264dec ! kmssink scale=true
+gst-launch-1.0 playbin uri=file://$filename audio-sink=$AUDIO_SINK video-sink="kmssink scale=true"
