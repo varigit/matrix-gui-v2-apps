@@ -1,0 +1,10 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Name=Barcode ROI Detection
+GenericName=Demo App
+Icon=/usr/share/matrix-gui-2.0/apps/images/multimedia-icon.png
+Type=Application
+Exec=runBarcodeRoiSave2File.sh
+Categories=machinevision
+ProgramType=console
+X-MATRIX-Description=/usr/share/matrix-gui-2.0/apps/machinevision_barcode_roi_f2f/desc_machinevision_barcode_roi_f2f.html
