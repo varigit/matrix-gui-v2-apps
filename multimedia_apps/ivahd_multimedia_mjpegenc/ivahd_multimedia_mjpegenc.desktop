@@ -1,0 +1,10 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Name=IVAHD MJPEG Encode
+GenericName=Demo App
+Icon=/usr/share/matrix-gui-2.0/apps/images/multimedia-icon.png
+Type=Application
+Exec=runIvahdMjpegEnc.sh
+Categories=multimedia
+ProgramType=console
+X-MATRIX-Description=/usr/share/matrix-gui-2.0/apps/ivahd_multimedia_mjpegenc/desc_ivahd_multimedia_mjpegenc.html
