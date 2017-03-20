@@ -23,7 +23,6 @@ else
 	elif [ "$machine_type" = "omap5-evm" ]; then
 		amixer cset name='PCM Playback Volume' 127
         elif [ "$machine_type" = "am57xx-evm" ]; then
-                amixer cset -c 1 name='PCM Playback Volume' 127
                 # Exit for AM5 IDK when HDMI is disconnected
                 if cat /proc/device-tree/model | grep "IDK"
                 then
@@ -32,19 +31,10 @@ else
                     echo "Exit as there is no audio port"
                     exit 1
                   fi
-                else # Define HDMI audio sink for AM5 GP EVM
-                  if modetest | grep "HDMI"
-                  then
-                    # HDMI enabled
-                    if ! modetest | grep "HDMI" | grep "disconnected" > /dev/null
-                    then
-                      # HDMI connected, use audio over HDMI
-                      AUDIO_CARD=$(aplay -l | grep -i hdmi | grep -i -o 'card [0-9]*' | grep -o [0-9])
-                    else
-                      AUDIO_CARD=$(aplay -l | grep -i -v hdmi | grep -i -o 'card [0-9]*' | grep -o [0-9])
-                    fi
-                  fi
+                else # Detect audio card for AM5 GP EVM
+                  AUDIO_CARD=$(aplay -l | grep -i -v hdmi | grep -i -o 'card [0-9]*' | grep -o [0-9])
                   AUDIO_SINK="$AUDIO_SINK device=hw:$AUDIO_CARD,0"
+                  amixer cset -c $AUDIO_CARD name='PCM Playback Volume' 127
                 fi
 	elif [ "$machine_type" = "am437x-evm" ]; then
 

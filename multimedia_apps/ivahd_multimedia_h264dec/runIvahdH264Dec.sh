@@ -14,19 +14,10 @@ then
     AUDIO_SINK="fakesink"
   fi
 else
-  if modetest | grep "HDMI"
-  then
-    # HDMI enabled
-    if ! modetest | grep "HDMI" | grep "disconnected" > /dev/null
-    then
-      # HDMI connected, use audio over HDMI
-      AUDIO_CARD=$(aplay -l | grep -i hdmi | grep -i -o 'card [0-9]*' | grep -o [0-9])
-    else
-      AUDIO_CARD=$(aplay -l | grep -i -v hdmi | grep -i -o 'card [0-9]*' | grep -o [0-9])
-      amixer cset -c $AUDIO_CARD name='Line Playback Switch' On
-      amixer cset -c $AUDIO_CARD name='PCM Playback Volume' 127
-    fi
-  fi
+  # Detect audio card for GP EVM
+  AUDIO_CARD=$(aplay -l | grep -i -v hdmi | grep -i -o 'card [0-9]*' | grep -o [0-9])
+  amixer cset -c $AUDIO_CARD name='Line Playback Switch' On
+  amixer cset -c $AUDIO_CARD name='PCM Playback Volume' 127
   AUDIO_SINK="$AUDIO_SINK device=hw:$AUDIO_CARD,0"
 fi
 
