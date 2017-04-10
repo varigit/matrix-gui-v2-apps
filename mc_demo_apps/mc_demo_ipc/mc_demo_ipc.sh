@@ -49,7 +49,7 @@ case "$compatible" in
 	platform=evmC66AK2E
 	num_dsps=1
 	;;
-  *k2g-evm*)
+  *k2g*)
 	platform=evmTCI66AK2G02
 	num_dsps=1
 	;;
