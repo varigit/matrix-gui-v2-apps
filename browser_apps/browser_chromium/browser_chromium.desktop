@@ -1,0 +1,12 @@
+#!/usr/bin/env xdg-open
+
+[Desktop Entry]
+Name=Chromium Browser
+GenericName=Demo App
+Icon=/usr/share/matrix-gui-2.0/apps/images/web-icon.png
+Exec=/usr/bin/runGoogleChrome.sh
+Type=Application
+ProgramType=gui
+Categories=Browser
+X-MATRIX-Lock=browser
+Name[en_US]=browser_chromium.desktop

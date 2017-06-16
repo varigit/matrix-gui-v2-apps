@@ -1,0 +1,12 @@
+#!/usr/bin/env xdg-open
+
+[Desktop Entry]
+Name=Touch Browser
+GenericName=Demo App
+Icon=/usr/share/matrix-gui-2.0/apps/images/web-icon.png
+Exec=/usr/bin/qtwebbrowser
+Type=Application
+ProgramType=gui
+Categories=Browser
+X-MATRIX-Lock=browser
+Name[en_US]=browser_touch.desktop
