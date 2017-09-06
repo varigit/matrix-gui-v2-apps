@@ -7,5 +7,5 @@ if [ PROXY_SERVER == "" ]
 then
     google-chrome --log-level=3
 else
-    google-chrome --log-level=3 --proxy-server="$PROXY_SERVER"0
-
+    google-chrome --log-level=3 --proxy-server="$PROXY_SERVER"
+fi
