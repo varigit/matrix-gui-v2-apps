@@ -8,11 +8,8 @@ AUDIO_SINK="alsasink"
 
 if cat /proc/device-tree/model | grep "IDK"
 then
-  if modetest | grep "HDMI" | grep "disconnected" > /dev/null
-  then
-    # Use audio fakesink for IDK when HDMI is disconnected
-    AUDIO_SINK="fakesink"
-  fi
+  # Use fakesink for IDKs as they do not have audio ports
+  AUDIO_SINK="fakesink"
 else
   # Detect audio card for GP EVM
   AUDIO_CARD=$(aplay -l | grep -i -v hdmi | grep -i -o 'card [0-9]*' | grep -o [0-9])
