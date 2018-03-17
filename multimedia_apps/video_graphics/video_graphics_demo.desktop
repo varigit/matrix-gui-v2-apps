@@ -1,0 +1,11 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Name=Video Graphics Demo
+Icon=/usr/share/matrix-gui-2.0/apps/images/qt-icon.png
+Exec= video-graphics-test -platform eglfs
+Type=Application
+Categories=multimedia
+WinType=null
+ProgramType=gui
+X-MATRIX-Lock=qt
+X-MATRIX-Description=/usr/share/matrix-gui-2.0/apps/video_graphics/desc_video_graphics_demo.html
