@@ -27,7 +27,7 @@ else
         amixer cset name='Analog Left AUXL Capture Switch' 1  > /dev/null
         amixer cset name='Analog Right AUXR Capture Switch' 1 > /dev/null
         amixer sset 'Headset' 60%,60% > /dev/null
-    elif [ "$machine_type" = "am335x-evm" ]; then
+    elif [ "$machine_type" = "am335x-evm" ] || [ "$machine_type" = "am335x-hs-evm" ]; then
         amixer cset name='PCM Playback Volume' 80%,80% > /dev/null
         amixer cset name='PGA Capture Volume' 65%,65% > /dev/null
         amixer sset 'Right PGA Mixer Line1R' on > /dev/null
@@ -55,7 +55,7 @@ else
         amixer -c BeagleBoardX15 sset 'Left PGA Mixer Mic2L' on
         amixer -c BeagleBoardX15 sset 'Right PGA Mixer Mic2R' on
         amixer -c BeagleBoardX15 sset 'PGA' 40
-    elif [ "$machine_type" = "am437x-evm" ]; then
+    elif [ "$machine_type" = "am437x-evm" ] || [ "$machine_type" = "am437x-hs-evm" ] || [ "$machine_type" = "am438x-epos-evm" ]; then
         # EPOS uses a different configuration
         # we are running on that board
         model_name=`cat /proc/device-tree/model | grep -i epos`

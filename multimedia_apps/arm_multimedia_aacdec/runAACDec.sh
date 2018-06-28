@@ -18,7 +18,7 @@ else
 		amixer cset name='HeadsetL Mixer AudioL1' on
 		amixer cset name='HeadsetR Mixer AudioR1' on
 		amixer -c 0 set Headset 1+ unmute
-	elif [ "$machine_type" = "am335x-evm" ]; then
+	elif [ "$machine_type" = "am335x-evm" ] || [ "$machine_type" = "am335x-hs-evm" ]; then
 		amixer cset name='PCM Playback Volume' 127
 	elif [ "$machine_type" = "omap5-evm" ]; then
 		amixer cset name='PCM Playback Volume' 127
@@ -36,7 +36,7 @@ else
                   AUDIO_SINK="$AUDIO_SINK device=hw:$AUDIO_CARD,0"
                   amixer cset -c $AUDIO_CARD name='PCM Playback Volume' 127
                 fi
-	elif [ "$machine_type" = "am437x-evm" ]; then
+	elif [ "$machine_type" = "am437x-evm" ] || [ "$machine_type" = "am437x-hs-evm" ] || [ "$machine_type" = "am438x-epos-evm" ]; then
 
 		# EPOS uses a different configuration
 		# we are running on that board

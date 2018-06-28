@@ -6,7 +6,7 @@ if [ ! -f $amixer_find ]; then
         echo "Please connect audio output and install ALSA soundcard driver"
 else
 	machine_type="`cat /etc/hostname`"
-	if [ "$machine_type" = "am335x-evm" ]; then
+	if [ "$machine_type" = "am335x-evm" ] || [ "$machine_type" = "am335x-hs-evm" ]; then
 		resolution="`fbset | awk '/geometry/ {print $2"x"$3}'`"
 		 if [ "$resolution" = "480x272" ]; then
 			filename="/usr/share/ti/video/TearOfSteel-AV-Short-400x240.mp4"
@@ -20,7 +20,7 @@ else
     elif [ "$machine_type" = "omap5-evm" ]
     then
         filename="/usr/share/ti/video/TearOfSteel-AV-Short-720x406.mp4"
-    elif [ "$machine_type" = "am437x-evm" ]
+    elif [ "$machine_type" = "am437x-evm" ] || [ "$machine_type" = "am437x-hs-evm" ] || [ "$machine_type" = "am438x-epos-evm" ]
     then
             resolution="`fbset | awk '/geometry/ {print $2"x"$3}'`"
             if [ "$resolution" = "480x272" ]; then
@@ -48,11 +48,11 @@ else
 		amixer cset name='HeadsetL Mixer AudioL1' on
 		amixer cset name='HeadsetR Mixer AudioR1' on
 		amixer -c 0 set Headset 1+ unmute
-	elif [ "$machine_type" = "am335x-evm" ]; then
+	elif [ "$machine_type" = "am335x-evm" ] || [ "$machine_type" = "am335x-hs-evm" ]; then
 		amixer cset name='PCM Playback Volume' 127
     elif [ "$machine_type" = "omap5-evm" ]; then
 		amixer cset name='PCM Playback Volume' 127
-    elif [ "$machine_type" = "am437x-evm" ]; then
+    elif [ "$machine_type" = "am437x-evm" ] || [ "$machine_type" = "am437x-hs-evm" ] || [ "$machine_type" = "am438x-epos-evm" ]; then
 
 		# EPOS uses a different configuration so check if
 		# we are running on that board
