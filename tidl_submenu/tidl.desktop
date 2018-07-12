@@ -1,0 +1,7 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Name=TI Deep Learning
+GenericName=Deep Learning Examples
+Icon=/usr/share/matrix-gui-2.0/apps/images/tidl-icon.png
+Type=Directory
+X-MATRIX-CategoryTarget=tidl
