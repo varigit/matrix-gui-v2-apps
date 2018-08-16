@@ -92,6 +92,10 @@ else
                 amixer -c AM437xGPEVM sset 'PGA' 40
             fi
         fi
+    elif [ "$machine_type" = "am65xx-evm" ]; then
+        # Exit for AM65 for now until audio card info is available
+            echo "Exit as there is no audio port"
+            exit 1
     fi
 
     echo "Recording of 1000 buffers from Line-In will begin in 5 seconds..."

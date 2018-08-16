@@ -4,6 +4,8 @@ amixer_find="/usr/bin/amixer"
 if [ ! -f $amixer_find ]; then
         echo "amixer not found"
         echo "Please connect audio output and install ALSA soundcard driver"
+elif grep -q "no soundcards" /proc/asound/cards; then
+        echo "No sound devices found!"
 else
 	machine_type="`cat /etc/hostname`"
 	filename="/usr/share/ti/audio/HistoryOfTI.aac"
@@ -21,6 +23,8 @@ else
 	elif [ "$machine_type" = "am335x-evm" ] || [ "$machine_type" = "am335x-hs-evm" ]; then
 		amixer cset name='PCM Playback Volume' 127
 	elif [ "$machine_type" = "omap5-evm" ]; then
+		amixer cset name='PCM Playback Volume' 127
+	elif [ "$machine_type" = "am65xx-evm" ]; then
 		amixer cset name='PCM Playback Volume' 127
         elif [ "$machine_type" = "am57xx-evm" ]; then
                 # Exit for AM5 IDK when HDMI is disconnected

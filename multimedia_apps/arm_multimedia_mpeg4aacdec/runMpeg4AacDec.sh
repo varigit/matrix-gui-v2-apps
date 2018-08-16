@@ -4,6 +4,8 @@ amixer_find="/usr/bin/amixer"
 if [ ! -f $amixer_find ]; then
         echo "amixer not found"
         echo "Please connect audio output and install ALSA soundcard driver"
+elif grep -q "no soundcards" /proc/asound/cards; then
+        echo "No sound devices found!"
 else
 	machine_type="`cat /etc/hostname`"
 	if [ "$machine_type" = "am335x-evm" ] || [ "$machine_type" = "am335x-hs-evm" ]; then
@@ -20,7 +22,7 @@ else
     elif [ "$machine_type" = "omap5-evm" ]
     then
         filename="/usr/share/ti/video/TearOfSteel-AV-Short-720x406.mp4"
-    elif [ "$machine_type" = "am437x-evm" ] || [ "$machine_type" = "am437x-hs-evm" ] || [ "$machine_type" = "am438x-epos-evm" ]
+    elif [ "$machine_type" = "am437x-evm" ] || [ "$machine_type" = "am437x-hs-evm" ] || [ "$machine_type" = "am438x-epos-evm" ]|| [ "$machine_type" = "am65xx-evm" ]
     then
             resolution="`fbset | awk '/geometry/ {print $2"x"$3}'`"
             if [ "$resolution" = "480x272" ]; then
