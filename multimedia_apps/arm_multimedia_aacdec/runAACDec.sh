@@ -26,7 +26,7 @@ else
 		amixer cset name='PCM Playback Volume' 127
 	elif [ "$machine_type" = "am65xx-evm" ]; then
 		amixer cset name='PCM Playback Volume' 127
-        elif [ "$machine_type" = "am57xx-evm" ]; then
+        elif [ "$machine_type" = "am57xx-evm" ] || [ "$machine_type" = "am57xx-hs-evm" ]; then
                 # Exit for AM5 IDK when HDMI is disconnected
                 if cat /proc/device-tree/model | grep "IDK"
                 then

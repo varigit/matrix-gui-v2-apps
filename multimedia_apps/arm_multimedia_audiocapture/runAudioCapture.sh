@@ -36,7 +36,7 @@ else
         amixer sset 'Left PGA Mixer Line1L' on > /dev/null
         amixer sset 'Left Line1R Mux' differential > /dev/null
         amixer sset 'Right Line1L Mux' differential > /dev/null
-    elif [ "$machine_type" = "am57xx-evm" ]; then
+    elif [ "$machine_type" = "am57xx-evm" ] || [ "$machine_type" = "am57xx-hs-evm" ]; then
         # Exit for AM5 IDK
         if cat /proc/device-tree/model | grep "IDK"
         then
