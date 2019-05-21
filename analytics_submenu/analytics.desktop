@@ -1,0 +1,7 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Name=Analytics
+GenericName=Analytics Demos
+Icon=/usr/share/matrix-gui-2.0/apps/images/analytics-icon.png
+Type=Directory
+X-MATRIX-CategoryTarget=analytics

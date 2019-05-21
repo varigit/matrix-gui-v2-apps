@@ -1,0 +1,9 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Name=PdM Anomaly Detection with RNN
+Icon=/usr/share/matrix-gui-2.0/apps/images/analytics-icon.png
+Exec=runPdmAnomalyDetection.sh
+Type=Application
+ProgramType=gui
+Categories=analytics
+X-Matrix-Description=/usr/share/matrix-gui-2.0/apps/analytics_pdm_anomaly_detection/desc_analytics_pdm_anomaly_detection.html
