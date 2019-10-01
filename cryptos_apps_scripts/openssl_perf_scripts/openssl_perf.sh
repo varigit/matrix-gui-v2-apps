@@ -118,6 +118,22 @@ echo "Running sha1 test.  Please Wait..."
 time -v $OPENSSL speed -evp sha1 -engine cryptodev > $TEMP 2>&1
 egrep 'Doing|User|System|Percent|Elapsed' $TEMP
 
+echo "Running sha224 test.  Please Wait..."
+time -v $OPENSSL speed -evp sha224 -engine cryptodev > $TEMP 2>&1
+egrep 'Doing|User|System|Percent|Elapsed' $TEMP
+
+echo "Running sha256 test.  Please Wait..."
+time -v $OPENSSL speed -evp sha256 -engine cryptodev > $TEMP 2>&1
+egrep 'Doing|User|System|Percent|Elapsed' $TEMP
+
+echo "Running sha384 test.  Please Wait..."
+time -v $OPENSSL speed -evp sha384 -engine cryptodev > $TEMP 2>&1
+egrep 'Doing|User|System|Percent|Elapsed' $TEMP
+
+echo "Running sha512 test.  Please Wait..."
+time -v $OPENSSL speed -evp sha512 -engine cryptodev > $TEMP 2>&1
+egrep 'Doing|User|System|Percent|Elapsed' $TEMP
+
 echo "Running md5 test.  Please Wait..."
 time -v $OPENSSL speed -evp md5 -engine cryptodev > $TEMP 2>&1
 egrep 'Doing|User|System|Percent|Elapsed' $TEMP
