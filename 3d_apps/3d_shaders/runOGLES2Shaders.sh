@@ -3,13 +3,13 @@
 OGLESDIR=""
 OGLESAPP="OGLES2Shaders"
 
-#Check if DISPLAY is set.  If so we assume we are running in X11
-#and will call the X11 version of the demos if they exist.
+#Check if DISPLAY is set.  If so we assume we are running in WAYLAND
+#and will call the Wayland version of the demos if they exist.
 if [ "$DISPLAY" == "" ]
 then
-    OGLESDIR="/usr/bin/SGX/demos/Raw"
+    OGLESDIR="/usr/bin/SGX/demos/DRM"
 else
-    OGLESDIR="/usr/bin/SGX/demos/X11"
+    OGLESDIR="/usr/bin/SGX/demos/Wayland"
 fi
 
 if [ -e "$OGLESDIR/$OGLESAPP" ]
