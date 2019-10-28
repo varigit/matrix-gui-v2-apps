@@ -20,7 +20,7 @@ fi
 
 echo "################################"
 echo "Running OpenSSL Speed tests.  "
-echo "There are 7 tests and each takes 15 seconds..."
+echo "There are 11 tests and each takes 15 seconds..."
 echo
 
 TEMP=/home/root/temp
@@ -47,6 +47,22 @@ egrep 'Doing|User|System|Percent|Elapsed' $TEMP
 
 echo "Running sha1 test.  Please Wait..."
 time -v $OPENSSL speed -evp sha1 -engine cryptodev -elapsed > $TEMP 2>&1
+egrep 'Doing|User|System|Percent|Elapsed' $TEMP
+
+echo "Running sha224 test.  Please Wait..."
+time -v $OPENSSL speed -evp sha224 -engine cryptodev -elapsed > $TEMP 2>&1
+egrep 'Doing|User|System|Percent|Elapsed' $TEMP
+
+echo "Running sha256 test.  Please Wait..."
+time -v $OPENSSL speed -evp sha256 -engine cryptodev -elapsed > $TEMP 2>&1
+egrep 'Doing|User|System|Percent|Elapsed' $TEMP
+
+echo "Running sha384 test.  Please Wait..."
+time -v $OPENSSL speed -evp sha384 -engine cryptodev -elapsed > $TEMP 2>&1
+egrep 'Doing|User|System|Percent|Elapsed' $TEMP
+
+echo "Running sha512 test.  Please Wait..."
+time -v $OPENSSL speed -evp sha512 -engine cryptodev -elapsed > $TEMP 2>&1
 egrep 'Doing|User|System|Percent|Elapsed' $TEMP
 
 echo "Running md5 test.  Please Wait..."
