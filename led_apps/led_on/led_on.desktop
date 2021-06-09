@@ -1,0 +1,10 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Name=Turn on LED
+Icon=/usr/share/matrix-gui-2.0/apps/images/led-demo-icon.png
+Exec=runLEDon.sh
+Type=Application
+ProgramType=console
+Categories=led
+X-Matrix-Description=/usr/share/matrix-gui-2.0/apps/led_on/led_on_desc.html
+X-Matrix-Lock=led_on_lock

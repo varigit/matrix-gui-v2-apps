@@ -1,0 +1,7 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Name=LED
+Icon=/usr/share/matrix-gui-2.0/apps/images/led-demo-icon.png
+Type=Directory
+X-MATRIX-CategoryTarget=led
+X-MATRIX-DisplayPriority=1
