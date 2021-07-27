@@ -2,27 +2,22 @@ board_model=$(tr -d '\0' </proc/device-tree/model)
 
 if [[ $board_model == *"AM642 EVM"* ]]
 then
-    gpio_number=504
+    test_led=am64-evm\:red\:heartbeat
 elif [[ $board_model == *"AM642 SK"* ]]
 then
-    gpio_number=409
+    test_led=red\:activity
 else
     exit
 fi
 
-echo $gpio_number > /sys/class/gpio/export
-
-echo out > /sys/class/gpio/gpio$gpio_number/direction
-
-echo 0 > /sys/class/gpio/gpio$gpio_number/value
-sleep 1
+echo none > /sys/class/leds/$test_led/trigger
 
 for i in {1..10}
 do
-	echo 1 > /sys/class/gpio/gpio$gpio_number/value
-	sleep 0.25
-	echo 0 > /sys/class/gpio/gpio$gpio_number/value
-	sleep 0.25
+    echo 1 > /sys/class/leds/$test_led/brightness
+    sleep 0.5
+    echo 0 > /sys/class/leds/$test_led/brightness
+    sleep 0.5
 done
 
-echo $gpio_number > /sys/class/gpio/unexport
+echo heartbeat > /sys/class/leds/$test_led/trigger
