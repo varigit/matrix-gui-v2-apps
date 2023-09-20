@@ -20,49 +20,45 @@ fi
 
 echo "################################"
 echo "Running OpenSSL Speed tests.  "
-echo "There are 10 tests and each takes 15 seconds..."
-echo
 
+PLATFORM=`cat /proc/device-tree/bus@*/crypto@*/compatible`
 TEMP=/home/root/temp
+HARDWARE_PRESENT=`lsmod | grep -c sa2ul`
 
-echo "Running aes-128-cbc test.  Please Wait..."
-time -v $OPENSSL speed -evp aes-128-cbc -engine devcrypto -elapsed > $TEMP 2>&1
-egrep 'Doing|User|System|Percent|Elapsed' $TEMP
+crypto_transform_j7=("aes-128-cbc" "aes-192-cbc" "aes-256-cbc" "aes-128-ecb" "aes-192-ecb" "aes-256-ecb" "des3" "sha1" "sha256" "sha512")
+crypto_transform_am6=("aes-128-cbc" "aes-192-cbc" "aes-256-cbc" "aes-128-ecb" "aes-192-ecb" "aes-256-ecb" "sha256" "sha512")
+crypto_transform_sw=("aes-128-cbc" "aes-192-cbc" "aes-256-cbc" "aes-128-ecb" "aes-192-ecb" "aes-256-ecb" "des3" "sha1" "sha224" "sha256" "sha386" "sha512" "md5" )
 
-echo "Running aes-192-cbc test.  Please Wait..."
-time -v $OPENSSL speed -evp aes-192-cbc -engine devcrypto -elapsed > $TEMP 2>&1
-egrep 'Doing|User|System|Percent|Elapsed' $TEMP
-
-echo "Running aes-256-cbc test.  Please Wait..."
-time -v $OPENSSL speed -evp aes-256-cbc -engine devcrypto -elapsed > $TEMP 2>&1
-egrep 'Doing|User|System|Percent|Elapsed' $TEMP
-
-echo "Running des3 test.  Please Wait..."
-time -v $OPENSSL speed -evp des3 -engine devcrypto -elapsed > $TEMP 2>&1
-egrep 'Doing|User|System|Percent|Elapsed' $TEMP
-
-echo "Running sha1 test.  Please Wait..."
-time -v $OPENSSL speed -evp sha1 -engine devcrypto -elapsed > $TEMP 2>&1
-egrep 'Doing|User|System|Percent|Elapsed' $TEMP
-
-echo "Running sha224 test.  Please Wait..."
-time -v $OPENSSL speed -evp sha224 -engine devcrypto -elapsed > $TEMP 2>&1
-egrep 'Doing|User|System|Percent|Elapsed' $TEMP
-
-echo "Running sha256 test.  Please Wait..."
-time -v $OPENSSL speed -evp sha256 -engine devcrypto -elapsed > $TEMP 2>&1
-egrep 'Doing|User|System|Percent|Elapsed' $TEMP
-
-echo "Running sha384 test.  Please Wait..."
-time -v $OPENSSL speed -evp sha384 -engine devcrypto -elapsed > $TEMP 2>&1
-egrep 'Doing|User|System|Percent|Elapsed' $TEMP
-
-echo "Running sha512 test.  Please Wait..."
-time -v $OPENSSL speed -evp sha512 -engine devcrypto -elapsed > $TEMP 2>&1
-egrep 'Doing|User|System|Percent|Elapsed' $TEMP
-
-echo "Running md5 test.  Please Wait..."
-time -v $OPENSSL speed -evp md5 -engine devcrypto -elapsed > $TEMP 2>&1
-egrep 'Doing|User|System|Percent|Elapsed' $TEMP
+if [[ $HARDWARE_PRESENT -ne 0 ]];
+then
+	if [[ "$PLATFORM" == "ti,am64-sa2ul" || "$PLATFORM" == "ti,am62-sa3ul" ]];
+	then
+		echo "There are 9 hardware openssl tests and each takes 15 seconds..."
+		for i in "${crypto_transform_am6[@]}"
+		do
+			echo "Running $i test.  Please Wait..."
+			time -v $OPENSSL speed -evp "$i" -engine devcrypto -elapsed > $TEMP 2>&1
+			egrep 'Doing|User|System|Percent|Elapsed' $TEMP
+		done
+	fi
+	if [[ "$PLATFORM" == "ti,am654-sa2ul" || "$PLATFORM" == "ti,j721e-sa2ul" ]];
+	then
+		echo "There are 10 hardware openssl tests and each takes 15 seconds..."
+		for i in "${crypto_transform_j7[@]}"
+		do
+			echo "Running $i test.  Please Wait..."
+			time -v $OPENSSL speed -evp "$i" -engine devcrypto -elapsed > $TEMP 2>&1
+			egrep 'Doing|User|System|Percent|Elapsed' $TEMP
+		done
+	fi
+else
+	echo "There are 13 software openssl tests and each takes 15 seconds..."
+	for i in "${crypto_transform_sw[@]}"
+	do
+		echo "Running $i test.  Please Wait..."
+		time -v $OPENSSL speed -evp "$i" -elapsed > $TEMP 2>&1
+		egrep 'Doing|User|System|Percent|Elapsed' $TEMP
+	done
+fi
 
 rm $TEMP
