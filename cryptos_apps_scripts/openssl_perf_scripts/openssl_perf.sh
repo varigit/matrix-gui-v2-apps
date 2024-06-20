@@ -21,8 +21,9 @@ fi
 echo "################################"
 echo "Running OpenSSL Speed tests.  "
 
-PLATFORM=`cat /proc/device-tree/bus@*/crypto@*/compatible`
-TEMP=/home/root/temp
+CRYPTO_PATH=`find / -name "crypto@*"`
+PLATFORM=`tr -d '\0' < $CRYPTO_PATH/compatible`
+TEMP=$HOME/temp
 HARDWARE_PRESENT=`lsmod | grep -c sa2ul`
 
 crypto_transform_j7=("aes-128-cbc" "aes-192-cbc" "aes-256-cbc" "aes-128-ecb" "aes-192-ecb" "aes-256-ecb" "des3" "sha1" "sha256" "sha512")
