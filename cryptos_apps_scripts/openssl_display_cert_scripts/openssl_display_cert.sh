@@ -1,6 +1,6 @@
 #!/bin/sh
 
-CERTFILE=/home/root/certificate.pem
+CERTFILE=$HOME/certificate.pem
 
 
 OPENSSL=/usr/bin/openssl

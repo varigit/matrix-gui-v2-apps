@@ -1,7 +1,7 @@
 #!/bin/sh
 
-KEYFILE=/home/root/privatekey.pem
-CERTFILE=/home/root/certificate.pem
+KEYFILE=$HOME/privatekey.pem
+CERTFILE=$HOME/certificate.pem
 CERTSUBJ='/C=US/ST=Texas/L=Dallas/O=Texas Instruments/OU=ARM MPU/CN=Sitara User/emailAddress=SitaraUser@ti.com'
 
 

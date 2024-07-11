@@ -1,7 +1,7 @@
 #!/bin/sh
 
-KEYFILE=/home/root/privatekey.pem
-PUBKEY=/home/root/pubkey.pem
+KEYFILE=$HOME/privatekey.pem
+PUBKEY=$HOME/pubkey.pem
 
 
 OPENSSL=/usr/bin/openssl

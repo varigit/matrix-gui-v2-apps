@@ -1,6 +1,6 @@
 #!/bin/sh
 
-DATAFILE=/home/root/rnddata
+DATAFILE=$HOME/rnddata
 
 
 OPENSSL=/usr/bin/openssl

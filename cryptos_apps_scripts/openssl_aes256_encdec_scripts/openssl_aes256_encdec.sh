@@ -1,8 +1,8 @@
 #!/bin/sh
 
-DATAFILE=/home/root/rnddata
-OUTFILE=/home/root/OpenSSLEncDecResults.txt
-ERRFILE=/home/root/timeResults.txt
+DATAFILE=$HOME/rnddata
+OUTFILE=$HOME/OpenSSLEncDecResults.txt
+ERRFILE=$HOME/timeResults.txt
 
 CRYPTOMOD=/lib/modules/2.6.37/kernel/crypto/ocf/cryptodev.ko
 OCFMOD=/lib/modules/2.6.37/crypto/ocf/ocf_omap3_cryptok.ko

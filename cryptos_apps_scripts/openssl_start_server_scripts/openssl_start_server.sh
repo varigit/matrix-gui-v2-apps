@@ -1,7 +1,7 @@
 #!/bin/sh
 
-CERTFILE=/home/root/certificate.pem
-KEYFILE=/home/root/privatekey.pem
+CERTFILE=$HOME/certificate.pem
+KEYFILE=$HOME/privatekey.pem
 
 OPENSSL=/usr/bin/openssl
 CERGEN=/usr/bin/Certificate_gen
